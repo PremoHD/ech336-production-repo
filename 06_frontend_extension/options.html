@@ -1,14 +1,5 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <title>ECH336 Options</title>
-  <link rel="stylesheet" href="ui.css">
-</head>
-<body>
-  <h1>ECH336 Options</h1>
-  <label>Gateway URL <input type="text" id="gatewayUrl"></label>
-  <button id="save">Save</button>
-  <script src="options.js"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><title>ECH Options</title><link rel="stylesheet" href="ui.css" /></head>
+<body style="max-width:480px;margin:24px auto;"><header class="ech-header"><strong>Gateway Settings</strong></header>
+<div style="padding:16px;display:grid;gap:10px;"><input id="url" placeholder="https://elliscare.work.gd/api/ech/v1/events" />
+<input id="token" type="password" placeholder="Bearer token" /><button id="save" class="ech-btn primary">Save</button><div id="msg"></div></div>
+<script src="options.js"></script></body></html>

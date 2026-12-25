@@ -1,23 +1,41 @@
 {
   "manifest_version": 3,
-  "name": "ECH336 Clearinghouse Extension",
+  "name": "ECH Bundle Catalog & Gateway",
   "version": "3.3.6",
-  "description": "ECHverse / ECH336 Manifest V3 telemetry and ledger bridge",
-  "permissions": ["storage", "activeTab"],
-  "host_permissions": ["http://127.0.0.1:8080/*", "https://*/*"],
-  "background": {
-    "service_worker": "background.js"
-  },
-  "content_scripts": [
-    {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"],
-      "run_at": "document_idle"
-    }
-  ],
+  "description": "Closed-loop Manifest V3 front end with atomic CORS verification.",
   "action": {
     "default_popup": "popup.html",
-    "default_title": "ECH336"
+    "default_title": "ECH Bundle HUD"
   },
-  "options_page": "options.html"
+  "side_panel": {
+    "default_path": "dashboard.html"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "alarms",
+    "sidePanel"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "ui.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
 }

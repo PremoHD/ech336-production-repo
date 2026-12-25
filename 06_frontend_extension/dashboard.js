@@ -1,5 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
-  chrome.runtime.sendMessage({ type: "GET_STATUS" }, (data) => {
-    document.getElementById("status").textContent = JSON.stringify(data, null, 2);
-  });
+document.getElementById("probe").addEventListener("click", async () => {
+  const res = await chrome.runtime.sendMessage({ type: "ECH_GATEWAY_REQUEST", payload: { method: "GET" } });
+  document.getElementById("out").textContent = JSON.stringify(res, null, 2);
 });
