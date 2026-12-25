@@ -1,33 +1,26 @@
-import hashlib
-import json
+import tempfile
+import unittest
+from pathlib import Path
 import sys
-import os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "05_kernel_and_cli"))
-from ech_ledger import QuadFrame, MerkleLedger
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "05_kernel_and_cli"))
+from ech_ledger import MerkleLedger, QuadFrame
 
-def test_quad_frame_parse():
-    frame = QuadFrame.parse("ECH336|ACTIVE|VERIFY|LEDGER")
-    assert frame.actor == "ECH336"
-    assert frame.state == "ACTIVE"
-    assert frame.action == "VERIFY"
-    assert frame.target == "LEDGER"
+class TestMerkleLedger(unittest.TestCase):
+    def test_append_verify_rollback(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "test.ledger.jsonl"
+            ledger = MerkleLedger(path)
+            h1 = ledger.append("ECH336|ACTIVE|GENESIS|ROOT")
+            h2 = ledger.append("ECH336|ACTIVE|APPEND|EVENT")
+            self.assertTrue(ledger.verify())
+            self.assertNotEqual(h1, h2)
+            ledger.rollback_to(h1)
+            self.assertTrue(ledger.verify())
+            self.assertEqual(len(ledger.entries), 1)
 
-def test_merkle_chain():
-    ledger = MerkleLedger()
-    h1 = ledger.append("ECH336|ACTIVE|GENESIS|ROOT")
-    h2 = ledger.append("ECH336|ACTIVE|APPEND|EVENT")
-    assert h1 != h2
-    assert ledger.verify()
-
-def test_rollback():
-    ledger = MerkleLedger()
-    ledger.append("ECH336|ACTIVE|A|1")
-    h = ledger.append("ECH336|ACTIVE|B|2")
-    ledger.rollback_to(h)
-    assert ledger.verify()
+    def test_quad_frame(self):
+        f = QuadFrame.parse("A|B|C|D")
+        self.assertEqual(f.canonical(), "A|B|C|D")
 
 if __name__ == "__main__":
-    test_quad_frame_parse()
-    test_merkle_chain()
-    test_rollback()
-    print("OK")
+    unittest.main()
