@@ -1,0 +1,6 @@
+{
+  "localAgentEnabled": false,
+  "agentId": "secu-agent-ech336",
+  "telemetryEndpoint": "/api/ech/v1/events",
+  "settlementWindow": "Friday"
+}

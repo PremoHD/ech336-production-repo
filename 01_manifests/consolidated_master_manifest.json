@@ -1,0 +1,25 @@
+{
+  "protocol": "ECH336",
+  "version": "3.3.6",
+  "entity": {
+    "name": "ELLIS CARE INC.",
+    "fein": "93-3664745",
+    "sosid": "1493366",
+    "uei": "JME933664745",
+    "lei": "5493001KJTIIGC8Y1R12"
+  },
+  "dns": {
+    "primary": "elliscare.work.gd",
+    "admin": "admin.elliscareinc.org",
+    "foundation": "kjfoundation.org"
+  },
+  "ports": {
+    "fastapi": 8080,
+    "aspnet": 8081,
+    "static": 9000
+  },
+  "audit": {
+    "anchor": "ELLISCAREINC:KJFOUNDATION:AWS-USA",
+    "walSeed": "0xECHV3RS3-M3RKL3R00T336"
+  }
+}

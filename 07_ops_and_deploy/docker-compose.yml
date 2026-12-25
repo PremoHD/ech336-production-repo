@@ -1,0 +1,13 @@
+version: "3.8"
+services:
+  ech_master_server:
+    build:
+      context: ..
+      dockerfile: 07_ops_and_deploy/Dockerfile
+    container_name: ech_master_server
+    ports:
+      - "5000:5000"
+      - "8081:8081"
+    env_file:
+      - .env
+    restart: unless-stopped

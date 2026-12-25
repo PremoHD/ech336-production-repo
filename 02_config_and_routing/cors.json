@@ -1,0 +1,11 @@
+{
+  "allowedOrigins": [
+    "https://elliscare.work.gd",
+    "https://admin.elliscareinc.org",
+    "https://kjfoundation.org"
+  ],
+  "allowCredentials": true,
+  "allowMethods": ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  "allowHeaders": ["*"],
+  "maxAge": 86400
+}
